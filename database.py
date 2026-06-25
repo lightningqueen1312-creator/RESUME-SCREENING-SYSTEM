@@ -33,6 +33,8 @@ def create_database():
 
     conn.commit()
     conn.close()
+# Create database and table automatically
+create_database()
 
 
 def insert_candidate(
@@ -83,9 +85,7 @@ def insert_candidate(
 
 
 def fetch_all_records():
-    """
-    Retrieve all screening history.
-    """
+    create_database()  # ensure table exists
 
     conn = sqlite3.connect(DATABASE_NAME)
 
@@ -108,6 +108,7 @@ def fetch_all_records():
     records = cursor.fetchall()
 
     conn.close()
+ 
 
     return records
 
@@ -141,11 +142,10 @@ def fetch_records_for_excel():
     conn.close()
 
     return records
- # -----------------------------------
-# Screening History Viewer
-# -----------------------------------
+ 
 
 st.header("📂 Screening History")
+
 
 history_records = fetch_all_records()
 
@@ -156,10 +156,10 @@ if history_records:
     for record in history_records:
 
         history_data.append({
-            "Candidate": record[0],
-            "Score": record[5],
-            "Screened At": record[7]
-        })
+    "Candidate": record[1],
+    "Score": record[6],
+    "Screened At": record[7]
+    })
 
     history_df = pd.DataFrame(history_data)
 
